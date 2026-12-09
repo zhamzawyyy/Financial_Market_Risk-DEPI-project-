@@ -1,8 +1,12 @@
 <div align="center">
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 <img src="assets/penny_logo_full.webp" alt="Penny — Financial Market Risk & Opportunity Analyzer" width="85%">
 
+=======
+# Penny
+>>>>>>> 080ee5666ba460bb5b1b55bbae3c6e3eb23201ac
 =======
 # Penny
 >>>>>>> 080ee5666ba460bb5b1b55bbae3c6e3eb23201ac
