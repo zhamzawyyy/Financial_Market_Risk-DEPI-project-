@@ -1,6 +1,7 @@
 <div align="center">
 
-# Penny
+<img src="assets/penny_logo_full.webp" alt="Penny — Financial Market Risk & Opportunity Analyzer" width="85%">
+
 ### Financial Market Risk & Opportunity Analyzer
 
 **A machine-learning project for identifying elevated risk periods across global financial markets.**
