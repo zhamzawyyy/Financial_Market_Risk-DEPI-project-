@@ -2,6 +2,7 @@
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 <img src="assets/penny_logo_full.webp" alt="Penny — Financial Market Risk & Opportunity Analyzer" width="85%">
 
 =======
@@ -10,6 +11,10 @@
 =======
 # Penny
 >>>>>>> 080ee5666ba460bb5b1b55bbae3c6e3eb23201ac
+=======
+<img src="assets/penny_logo_full.webp" alt="Penny — Financial Market Risk & Opportunity Analyzer" width="85%">
+
+>>>>>>> fc4c65e7a554c551cf58f84df1a06a852cb8d037
 ### Financial Market Risk & Opportunity Analyzer
 
 **A machine-learning project for identifying elevated risk periods across global financial markets.**
