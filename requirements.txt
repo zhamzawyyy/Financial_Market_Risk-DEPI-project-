@@ -1,0 +1,14 @@
+# Core data processing
+numpy
+pandas
+
+# Data visualization
+matplotlib
+seaborn
+
+# Machine learning
+scikit-learn
+xgboost
+
+# Notebook environment
+jupyter
