@@ -12,3 +12,6 @@ xgboost
 
 # Notebook environment
 jupyter
+
+#collect_data
+yfinance
