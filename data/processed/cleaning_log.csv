@@ -1,0 +1,17 @@
+step,issue,rows_affected,action
+2 Validation,"No missing values, no duplicates, symbol/name mapping consistent",0,None needed (verified)
+2 Validation,Column(s) ['region'] contain a single value for every row,192026,Replaced by derived country / market_region columns in step 3
+3 Standardise,date stored as text,192026,"Converted to datetime64; rows sorted by symbol, date"
+3 Standardise,region = 'Global' for every row (no information),192026,"Dropped; added country_or_area, market_region, price_unit"
+4 Price integrity,OHLC logic violated (high < other price or low > other price),3533,"high=max(O,H,L,C), low=min(O,H,L,C); close untouched; flagged ohlc_repaired"
+4 Price integrity,"Non-positive prices (WTI crude, April 2020: genuine historical event)",2,Kept; flagged nonpositive_price; returns on these rows set to NaN
+4 Price integrity,"Flat bars (O=H=L=C), mostly low-precision FX quotes (JPY, INR, CNY) and illiquid futures",8798,Kept; flagged flat_bar
+5 Volume,Currency pairs never report volume (all zeros),48589,volume set to NaN; volume_reported=False
+5 Volume,"Zero volume on trading days for indices/commodities (missing, not real)",5288,volume set to NaN; volume_reported=False
+6 Calendar,"Mixed calendars: crypto 7 days/week, others Mon-Fri; one Saturday row (Shanghai make-up day)",1,Kept as is; documented; gap_days column added
+6 Calendar,"Gaps > 10 calendar days (largest: CNY/USD, 216 days)",22,No imputation; returns across such gaps set to NaN
+7 Returns,Return undefined (non-positive price involved),2,ret_1d / log_ret_1d = NaN
+7 Returns,Return spans a gap > 10 days (not a 1-day return),22,ret_1d / log_ret_1d = NaN
+7 Outliers,"Extreme daily returns (|z| > 6): real crashes/spikes (Mar-2020, crypto bubbles, oil, gas)",251,Kept; flagged extreme_return; ret_1d_winsor provided for sensitive models
+8 Features,Raw OHLCV alone is not model-ready,192026,"Added returns, trend, volatility, RSI, drawdown, relative volume, calendar, next-day targets (all past-only except targets)"
+10 Alignment,Assets trade on different calendars (crypto 7d vs others 5d),7010,"Built Mon-Fri close and log-return matrices, ffill limit = 5 days"
