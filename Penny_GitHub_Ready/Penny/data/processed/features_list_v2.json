@@ -1,0 +1,24 @@
+{
+ "features": [
+  "vol_rel_hist",
+  "vol_rank_252",
+  "vol_ratio_21_63",
+  "rsi_14",
+  "max_abs_ret_21",
+  "close_to_ma200",
+  "drawdown",
+  "dist_from_high_252",
+  "range_pct",
+  "vol_63d",
+  "ma20_vs_ma50",
+  "ret_63d",
+  "downside_vol_21",
+  "close_to_ma20"
+ ],
+ "categorical": [
+  "asset_type"
+ ],
+ "target": "target_high_risk_v2",
+ "target_definition": "1 if realised vol over next 21 trading days >= 1.25 x current 21d vol",
+ "purge_days": 31
+}
